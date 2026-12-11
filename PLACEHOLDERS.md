@@ -73,4 +73,4 @@ All photos except the doctor are **Unsplash stand-ins** (free for commercial use
 
 ## Pages linked but not built yet
 
-`/privacy` and `/terms` (footer links). They show a 404 until written.
+`/privacy` and `/terms` are written as a plain-English draft in `content/legal.ts`. A Bangladeshi lawyer and the clinic must review them before launch. Assumed policies to confirm: 24-hour notice to change or cancel, arrive 10 minutes early, payment due on the day, booking messages deleted after 12 months.

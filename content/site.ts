@@ -65,8 +65,8 @@ export const footer = {
     { label: "Contact", href: "/book" },
   ],
   legal: [
-    { label: "Privacy Policy", href: "/privacy" }, // PLACEHOLDER page
-    { label: "Terms & Conditions", href: "/terms" }, // PLACEHOLDER page
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms & Conditions", href: "/terms" },
   ],
   rights: "Optimum Derma Clinics. All rights reserved.",
 };

@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer, { WhatsAppButton } from "@/components/Footer";
 import { nav, site } from "@/content/site";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const serif = Cormorant_Garamond({ variable: "--font-cormorant", subsets: ["latin"], weight: ["500", "600", "700"], display: "swap" });
 const sans = DM_Sans({ variable: "--font-dmsans", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </ViewTransition>
         <Footer />
         <WhatsAppButton />
+        <SpeedInsights />
       </body>
     </html>
   );
