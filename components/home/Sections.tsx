@@ -19,8 +19,8 @@ export function Experience() {
   return (
     <section aria-labelledby="exp-title" className="bg-ivory pt-8 lg:h-195 lg:pt-9">
       <Reveal className="frame grid gap-28 lg:grid-cols-[calc(var(--spacing)*512)_1fr] lg:gap-0">
-        <div className="relative mx-20 aspect-[512/300] overflow-hidden rounded-[12px] md:mx-40 lg:mx-0 lg:aspect-auto lg:h-172 lg:rounded-l-none lg:rounded-r-[6px]">
-          <Image src={experience.image} alt={experience.alt} fill quality={90} sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+        <div className="wipe relative mx-20 aspect-[512/300] overflow-hidden rounded-[12px] md:mx-40 lg:mx-0 lg:aspect-auto lg:h-172 lg:rounded-l-none lg:rounded-r-[6px]">
+          <Image src={experience.image} alt={experience.alt} fill quality={75} sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
         <div className="px-20 md:px-40 lg:pl-42 lg:pr-0 lg:pt-14">
           <p className="eyebrow fs-12 lg:fs-8.5">{experience.eyebrow}</p>
@@ -45,9 +45,9 @@ function SpecialtyCard({ card }: { card: Specialty }) {
     >
       <div className="relative h-150 shrink-0 overflow-hidden md:h-130 lg:h-77">
         {card.image ? (
-          <Image src={card.image} alt={card.alt} fill quality={90} sizes="(min-width: 1024px) 18vw, (min-width: 768px) 33vw, 80vw" className="zoom object-cover" />
+          <Image src={card.image} alt={card.alt} fill quality={75} sizes="(min-width: 1024px) 18vw, (min-width: 768px) 33vw, 80vw" className="zoom object-cover" />
         ) : (
-          // PLACEHOLDER until /images/card-bridal-glow.png arrives: soft ivory with the bronze leaf.
+          // Fallback for a card without a photo: soft ivory with the bronze leaf.
           <div className="zoom absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_50%_40%,#fbf7f0_0%,#efe4d4_100%)]">
             <LogoMark className="size-54 opacity-80 lg:size-34" />
           </div>
@@ -79,7 +79,7 @@ export function Specialties() {
           {specialties.eyebrow}
           <span aria-hidden="true" className="h-px w-16 bg-ink/70 lg:w-14" />
         </h2>
-        <Reveal className="no-scrollbar mt-20 flex snap-x snap-mandatory scroll-px-20 gap-14 overflow-x-auto px-20 pb-12 pt-4 md:grid md:grid-cols-6 md:gap-16 md:overflow-visible md:px-40 lg:mx-38 lg:mt-1 lg:grid-cols-5 lg:px-0 lg:pb-0 lg:pt-0">
+        <Reveal stagger className="no-scrollbar mt-20 flex snap-x snap-mandatory scroll-px-20 gap-14 overflow-x-auto px-20 pb-12 pt-4 md:grid md:grid-cols-6 md:gap-16 md:overflow-visible md:px-40 lg:mx-38 lg:mt-1 lg:grid-cols-5 lg:px-0 lg:pb-0 lg:pt-0">
           {specialties.cards.map((c, i) => (
             <div
               key={c.title}
@@ -99,14 +99,14 @@ export function LaserBand() {
   return (
     <section aria-labelledby="laser-title" className="overflow-hidden bg-forest lg:h-225">
       <div className="frame flex flex-col lg:block lg:h-full">
-        <div className="relative h-[clamp(240px,60vw,420px)] lg:absolute lg:inset-y-0 lg:left-520 lg:right-0 lg:h-auto">
-          <Image src={laser.image} alt={laser.alt} fill quality={90} sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-left" />
+        <Reveal className="wipe relative h-[clamp(240px,60vw,420px)] overflow-hidden lg:absolute lg:inset-y-0 lg:left-520 lg:right-0 lg:h-auto">
+          <Image src={laser.image} alt={laser.alt} fill quality={75} sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-left" />
           <div
             aria-hidden="true"
             className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--color-forest)_0%,rgb(56_70_56/0.55)_14%,rgb(56_70_56/0)_38%)] lg:block"
           />
           <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(0deg,var(--color-forest)_0%,rgb(56_70_56/0)_35%)] lg:hidden" />
-        </div>
+        </Reveal>
         <Reveal className="relative px-20 pb-48 pt-12 md:px-40 lg:absolute lg:left-49 lg:top-21 lg:p-0">
           <h2 id="laser-title" className="font-serif fs-34 font-semibold leading-[1] text-sand-ivory lg:fs-30 lg:leading-[0.99]">
             {laser.title[0]} <br className="hidden lg:block" />
@@ -156,14 +156,14 @@ export function Injectables() {
             {injectables.button.label} <span className="arrow" aria-hidden="true">→</span>
           </Link>
         </Reveal>
-        <Reveal className="grid grid-cols-2 gap-10 md:grid-cols-4 lg:absolute lg:left-332 lg:right-49 lg:top-13 lg:gap-x-11 lg:gap-y-9">
+        <Reveal stagger className="grid grid-cols-2 gap-10 md:grid-cols-4 lg:absolute lg:left-332 lg:right-49 lg:top-13 lg:gap-x-11 lg:gap-y-9">
           {injectables.tiles.map((t) => (
             <Link
               key={t.label}
               href={t.href}
               className="lift lift-sm group relative block h-120 overflow-hidden rounded-[10px] border border-bronze/15 bg-cream-card shadow-[0_6px_18px_rgb(56_70_56/0.06)] md:h-110 lg:h-64"
             >
-              <Image src={t.image} alt={t.alt} fill quality={90} sizes="(min-width: 1024px) 15vw, (min-width: 768px) 25vw, 50vw" className="zoom object-cover object-top" />
+              <Image src={t.image} alt={t.alt} fill quality={75} sizes="(min-width: 1024px) 15vw, (min-width: 768px) 25vw, 50vw" style={{ objectPosition: t.pos }} className="zoom object-cover" />
               <span className="frost absolute inset-x-0 bottom-0 grid min-h-36 place-items-center px-6 py-4 text-center fs-13 font-medium leading-[1.15] text-ink lg:min-h-20 lg:py-3 lg:fs-8.5">
                 {t.label}
               </span>
@@ -208,7 +208,7 @@ export function Care() {
 export function Gallery() {
   return (
     <section aria-label="Our clinic and team" className="bg-ivory py-8 lg:h-106 lg:py-0 lg:pt-5">
-      <Reveal className="frame">
+      <Reveal stagger className="frame">
         <ul className="no-scrollbar flex snap-x snap-mandatory scroll-px-20 gap-8 overflow-x-auto px-20 md:scroll-px-40 md:px-40 lg:gap-0 lg:overflow-visible lg:px-8">
           {gallery.map((g, i) => {
             const style = { "--w": g.width } as React.CSSProperties;
@@ -223,7 +223,7 @@ export function Gallery() {
               >
                 {g.kind === "image" ? (
                   <div className="relative h-full overflow-hidden rounded-[6px]">
-                    <Image src={g.image} alt={g.alt} fill quality={90} sizes="(min-width: 1024px) 15vw, 240px" className="object-cover" />
+                    <Image src={g.image} alt={g.alt} fill quality={75} sizes="(min-width: 1024px) 15vw, 240px" className="object-cover" />
                   </div>
                 ) : (
                   <Link
@@ -256,7 +256,7 @@ export function FinalCta({ content = cta }: { content?: { image: string; title: 
     <section aria-labelledby="cta-title" className="relative overflow-hidden bg-forest lg:h-62">
       <div className="frame lg:h-full">
         <div aria-hidden="true" className="absolute inset-y-0 right-0 w-[70%] lg:left-660 lg:w-auto">
-          <Image src={content.image} alt="" fill quality={90} sizes="(min-width: 1024px) 36vw, 70vw" className="object-cover object-left opacity-60 lg:opacity-100" />
+          <Image src={content.image} alt="" fill quality={75} sizes="(min-width: 1024px) 36vw, 70vw" className="object-cover object-left opacity-60 lg:opacity-100" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-forest)_0%,rgb(56_70_56/0.4)_30%,rgb(56_70_56/0)_60%)]" />
         </div>
         <Reveal className="relative flex flex-col gap-18 px-20 py-44 md:px-40 lg:h-full lg:flex-row lg:items-center lg:gap-0 lg:px-0 lg:py-0">

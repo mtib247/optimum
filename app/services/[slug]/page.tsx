@@ -20,9 +20,6 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   return { title: s.title, description: `${s.intro.split(". ")[0]}.`, alternates: { canonical: `/services/${s.slug}` } };
 }
 
-// Only the laser photo is large enough for a hero. The other pages use the green hero until full-size photos arrive.
-const heroImages: Record<string, string> = { "laser-lifting": "/images/laser-band.png" };
-
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
   const { slug } = await params;
   const s = getService(slug);
@@ -35,7 +32,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         eyebrow={s.eyebrow}
         heading={s.heading}
         intro={s.intro}
-        image={heroImages[s.slug]}
+        image={s.image}
         imageAlt={s.imageAlt}
         crumbs={[{ label: "Home", href: "/" }, { label: "Treatments", href: "/services" }, { label: s.title }]}
         primary={{ label: "Book a Consultation", href: "/book" }}

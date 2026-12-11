@@ -39,8 +39,8 @@ export const services: Service[] = [
     heading: ["Thicker, Healthier Hair.", "Naturally."],
     intro:
       "Hair loss has a cause, and the plan should treat it. Every programme starts with a scalp analysis by a dermatologist, then combines PRP, Korean exosome serums and scalp care in a structured course.",
-    image: "/images/card-hair-restoration.png",
-    imageAlt: "A man with full, healthy hair",
+    image: "/images/card-hair-restoration.jpg",
+    imageAlt: "A scalp treatment being applied at a basin",
     forWho: {
       title: "Who it helps",
       points: [
@@ -91,8 +91,8 @@ export const services: Service[] = [
     heading: ["Subtle Enhancements.", "Refined Results."],
     intro:
       "Every injectable treatment is performed by a doctor using genuine, traceable products imported directly from Korea. We show you the product and its batch number before every injection.",
-    image: "/images/card-injectables-boosters.png",
-    imageAlt: "A doctor gives a fine skin booster injection to the cheek",
+    image: "/images/card-injectables-boosters.jpg",
+    imageAlt: "A doctor's gloved hand at a smiling patient's cheek",
     forWho: {
       title: "Who it helps",
       points: [
@@ -108,56 +108,56 @@ export const services: Service[] = [
         name: "Botox (Anti-Wrinkle)",
         text: "Relaxes the muscles that cause expression lines on the forehead, between the brows and around the eyes, for a rested, natural look.",
         facts: { sessions: "1, repeat every 3 to 4 months", downtime: "None", results: "3 to 14 days" },
-        image: "/images/tile-botox.png",
+        image: "/images/tile-botox.jpg",
       },
       {
         id: "dermal-fillers",
         name: "Dermal Fillers",
         text: "Hyaluronic acid filler restores lost volume and shape to the cheeks, chin and temples. Results are soft and can be adjusted.",
         facts: { sessions: "1", downtime: "Possible swelling for 1 to 3 days", results: "Immediate, lasts 9 to 18 months" },
-        image: "/images/tile-dermal-fillers.png",
+        image: "/images/tile-dermal-fillers.jpg",
       },
       {
         id: "lips",
         name: "Lip Enhancement",
         text: "Gentle definition and hydration for the lips, built up in small amounts so the result stays in proportion with your face.",
         facts: { sessions: "1", downtime: "Swelling for 1 to 3 days", results: "Immediate, lasts 6 to 12 months" },
-        image: "/images/tile-lip-enhancement.png",
+        image: "/images/tile-lip-enhancement.jpg",
       },
       {
         id: "v-line",
         name: "V-Line Jaw Slimming",
         text: "Anti-wrinkle injections into the jaw muscle slim a square lower face over a few weeks, the classic Korean V-line treatment.",
         facts: { sessions: "1, repeat every 4 to 6 months", downtime: "None", results: "2 to 6 weeks" },
-        image: "/images/tile-vline-jaw-slimming.png",
+        image: "/images/tile-vline-jaw-slimming.jpg",
       },
       {
         id: "under-eye",
         name: "Under-Eye Rejuvenation",
         text: "A light filler or booster for hollows and dark circles under the eyes, chosen after we check what is causing the shadow.",
         facts: { sessions: "1 to 3", downtime: "Possible bruising for a few days", results: "2 to 4 weeks" },
-        image: "/images/tile-under-eye.png",
+        image: "/images/tile-under-eye.jpg",
       },
       {
         id: "skin-boosters",
         name: "Korean Skin Boosters",
         text: "Micro-injections of hydrating hyaluronic acid across the face for the dewy, even glass-skin finish Seoul clinics are known for.",
         facts: { sessions: "3, every 3 to 4 weeks", downtime: "Small bumps for a day", results: "After the 2nd session" },
-        image: "/images/tile-korean-skin-boosters.png",
+        image: "/images/tile-korean-skin-boosters.jpg",
       },
       {
         id: "pdrn",
         name: "PDRN & Polynucleotide",
         text: "Regenerative boosters that support repair, elasticity and skin quality, useful for thin, sensitive or acne-scarred skin.",
         facts: { sessions: "3, every 2 to 4 weeks", downtime: "Small bumps for a day", results: "4 to 8 weeks" },
-        image: "/images/tile-pdrn-polynucleotide.png",
+        image: "/images/tile-pdrn-polynucleotide.jpg",
       },
       {
         id: "exosome",
         name: "Exosome Therapy",
         text: "Korean exosome serum applied with microneedling to calm redness, refine texture and restore glow.",
         facts: { sessions: "3 to 5, every 2 to 3 weeks", downtime: "Redness for a few hours", results: "After 2 to 3 sessions" },
-        image: "/images/tile-exosome.png",
+        image: "/images/tile-exosome.jpg",
       },
     ],
     faqs: [
@@ -175,7 +175,7 @@ export const services: Service[] = [
     heading: ["Smooth Skin,", "Lifted Contours."],
     intro:
       "Laser settings chosen for South Asian skin, planned by a dermatologist and delivered as a structured course. Plus non-surgical lifting and pigmentation care.",
-    image: "/images/laser-band.png",
+    image: "/images/laser-band.jpg",
     imageAlt: "A laser handpiece gliding over the skin of a leg",
     forWho: {
       title: "Who it helps",
@@ -227,8 +227,8 @@ export const services: Service[] = [
     heading: ["Healthy Skin,", "Every Day."],
     intro:
       "Medical facials and peels that treat the skin rather than just pamper it, chosen after a skin analysis and paired with a Korean home care routine.",
-    image: "/images/card-facials-skincare.png",
-    imageAlt: "A woman with radiant skin resting during a facial",
+    image: "/images/card-facials-skincare.jpg",
+    imageAlt: "A woman resting with her eyes closed during a facial",
     forWho: {
       title: "Who it helps",
       points: [
@@ -284,8 +284,8 @@ export const servicesIndex = {
   heading: ["Treatments Planned", "Around Your Skin."],
   intro:
     "Four areas of care, one standard: a dermatologist's assessment, Korean protocols and genuine products imported directly from Korea.",
-  image: "/images/hero-slide-1.png",
-  imageAlt: "A doctor treats a relaxed patient's face with a handheld laser device",
+  image: "/images/hero-slide-1.jpg",
+  imageAlt: "A woman with clear, glowing skin touches her jawline",
   stepsTitle: "How Every Treatment Works",
 };
 

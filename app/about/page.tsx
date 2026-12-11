@@ -35,7 +35,7 @@ export default function AboutPage() {
 
       <Section tone="cream" labelledBy="promise-title">
         <SectionHead eyebrow={about.promises.eyebrow} heading={about.promises.heading} id="promise-title" />
-        <Reveal className="mt-28 grid gap-14 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
+        <Reveal stagger className="mt-28 grid gap-14 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
           {about.promises.items.map((p) => (
             <div key={p.title} className="rounded-[12px] border border-bronze/[0.18] bg-cream-card p-20 shadow-[var(--shadow-card)] lg:rounded-[10px] lg:p-16">
               <Icon name={p.icon} className="size-30 text-bronze-ink lg:size-22" />
@@ -50,9 +50,9 @@ export default function AboutPage() {
         <div className="grid gap-24 lg:grid-cols-[calc(var(--spacing)*300)_1fr] lg:items-center lg:gap-40">
           <SectionHead eyebrow={about.clinic.eyebrow} heading={about.clinic.heading} text={about.clinic.text} id="clinic-title" />
           <Reveal className="grid grid-cols-2 gap-10 lg:gap-8">
-            {about.clinic.images.map((img) => (
-              <div key={img.src} className="relative aspect-[3/2] overflow-hidden rounded-[10px] lg:rounded-[8px]">
-                <Image src={img.src} alt={img.alt} fill quality={90} sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover" />
+            {about.clinic.images.map((img, i) => (
+              <div key={img.src} style={{ transitionDelay: `${i * 120}ms` }} className="wipe relative aspect-[3/2] overflow-hidden rounded-[10px] lg:rounded-[8px]">
+                <Image src={img.src} alt={img.alt} fill quality={75} sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover" />
               </div>
             ))}
           </Reveal>

@@ -17,6 +17,18 @@ export default function HeroSlider({ slides, trust }: Props) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
+  // Slides 2 and 3 load after the page has loaded, so the first photo gets the bandwidth.
+  const [rest, setRest] = useState(false);
+
+  useEffect(() => {
+    const on = () => setRest(true);
+    if (document.readyState === "complete") {
+      const t = window.setTimeout(on, 0);
+      return () => window.clearTimeout(t);
+    }
+    window.addEventListener("load", on, { once: true });
+    return () => window.removeEventListener("load", on);
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -26,7 +38,10 @@ export default function HeroSlider({ slides, trust }: Props) {
     return () => mq.removeEventListener("change", set);
   }, []);
 
-  const go = useCallback((n: number) => setIndex((n + slides.length) % slides.length), [slides.length]);
+  const go = useCallback((n: number) => {
+    setRest(true);
+    setIndex((n + slides.length) % slides.length);
+  }, [slides.length]);
 
   useEffect(() => {
     if (paused || reduced) return;
@@ -48,8 +63,9 @@ export default function HeroSlider({ slides, trust }: Props) {
     >
       <div className="frame lg:h-full">
         {/* Picture: on top on phones and tablets; right ~60% on desktop, fading into ivory on the left. */}
-        <div className="relative h-[clamp(300px,78vw,520px)] lg:absolute lg:bottom-0 lg:top-22 lg:left-430 lg:right-0 lg:h-auto">
-          {slides.map((s, i) => (
+        <div className="relative h-[clamp(300px,78vw,520px)] overflow-hidden lg:absolute lg:bottom-0 lg:top-22 lg:left-430 lg:right-0 lg:h-auto">
+          <div className="hero-settle absolute inset-0">
+          {slides.map((s, i) => (i > 0 && !rest ? null : (
             <Image
               key={i}
               src={s.image}
@@ -57,11 +73,14 @@ export default function HeroSlider({ slides, trust }: Props) {
               fill
               preload={i === 0}
               fetchPriority={i === 0 ? "high" : "low"}
-              quality={90}
+              quality={75}
               sizes="(min-width: 1024px) 60vw, 100vw"
-              className={`object-cover object-[63%_50%] transition-opacity duration-[1200ms] ease-in-out ${i === index ? "opacity-100" : "opacity-0"}`}
+              data-active={i === index}
+              style={{ objectPosition: s.pos }}
+              className={`hero-img object-cover ${i === index ? "opacity-100" : "opacity-0"}`}
             />
-          ))}
+          )))}
+          </div>
           {/* fades: left edge into ivory on desktop, bottom edge into ivory on small screens */}
           <div aria-hidden="true" className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--color-ivory)_0%,rgb(247_242_234/0.85)_9%,rgb(247_242_234/0.35)_22%,rgb(247_242_234/0)_36%)] lg:block" />
           <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(0deg,var(--color-ivory)_0%,rgb(247_242_234/0)_28%)] lg:hidden" />
@@ -80,7 +99,7 @@ export default function HeroSlider({ slides, trust }: Props) {
               return (
                 <div
                   key={i}
-                  className={`col-start-1 row-start-1 transition-[opacity,transform,visibility] duration-700 ease-[var(--ease-out)] ${
+                  className={`hero-enter col-start-1 row-start-1 transition-[opacity,transform,visibility] duration-700 ease-[var(--ease-out)] ${
                     active ? "visible translate-y-0 opacity-100" : "invisible translate-y-6 opacity-0"
                   }`}
                   aria-hidden={!active}
@@ -107,7 +126,7 @@ export default function HeroSlider({ slides, trust }: Props) {
           </div>
 
           {/* Trust row: same on every slide */}
-          <ul className="mt-28 grid grid-cols-1 gap-12 sm:grid-cols-3 sm:gap-0 lg:mt-22 lg:flex lg:items-center">
+          <ul className="hero-late mt-28 grid grid-cols-1 gap-12 sm:grid-cols-3 sm:gap-0 lg:mt-22 lg:flex lg:items-center">
             {trust.map((t, i) => (
               <li
                 key={t.icon}
@@ -135,11 +154,20 @@ export default function HeroSlider({ slides, trust }: Props) {
               aria-current={i === index}
               className="group grid size-32 place-items-center lg:size-19"
             >
+              {/* Active dot stretches into a bar that fills while the slide plays. */}
               <span
-                className={`block size-8 rounded-full border transition-[background-color,border-color,transform] duration-300 lg:size-6 ${
-                  i === index ? "scale-110 border-ink/70 bg-ink/70" : "border-ink/40 bg-ink/15 group-hover:bg-ink/35"
+                className={`relative block h-8 overflow-hidden rounded-full border transition-[width,background-color,border-color] duration-300 ease-[var(--ease-out)] lg:h-6 ${
+                  i === index ? "w-26 border-ink/60 bg-ink/15 lg:w-18" : "w-8 border-ink/40 bg-ink/15 group-hover:bg-ink/35 lg:w-6"
                 }`}
-              />
+              >
+                {i === index && (
+                  <span
+                    key={`${index}-${paused}`}
+                    className={`absolute inset-0 bg-ink/70 ${paused || reduced ? "" : "dot-fill"}`}
+                    style={{ animationDuration: `${INTERVAL}ms` }}
+                  />
+                )}
+              </span>
             </button>
           ))}
         </div>

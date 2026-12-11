@@ -33,19 +33,21 @@ export function PageHero({
     <section className={`relative overflow-hidden ${dark ? "bg-forest" : "bg-ivory"}`}>
       <div className={`frame ${image ? "lg:min-h-310" : ""}`}>
         {image ? (
-          <div className="relative mt-64 h-[clamp(220px,58vw,420px)] lg:absolute lg:inset-y-0 lg:left-470 lg:right-0 lg:mt-0 lg:h-auto">
-            <Image src={image} alt={imageAlt} fill preload quality={90} sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+          <div className="relative mt-64 h-[clamp(220px,58vw,420px)] overflow-hidden lg:absolute lg:inset-y-0 lg:left-470 lg:right-0 lg:mt-0 lg:h-auto">
+            <div className="hero-settle absolute inset-0">
+              <Image src={image} alt={imageAlt} fill preload quality={75} sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+            </div>
             <div aria-hidden="true" className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--color-ivory)_0%,rgb(247_242_234/0.8)_10%,rgb(247_242_234/0.2)_30%,rgb(247_242_234/0)_45%)] lg:block" />
             <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(0deg,var(--color-ivory)_0%,rgb(247_242_234/0)_30%)] lg:hidden" />
           </div>
         ) : (
           <div aria-hidden="true" className="absolute inset-y-0 right-0 w-[75%] lg:left-560 lg:w-auto">
-            <Image src="/images/cta-leaves.png" alt="" fill sizes="45vw" className="object-cover opacity-50 lg:opacity-80" />
+            <Image src="/images/cta-leaves.jpg" alt="" fill sizes="45vw" className="object-cover opacity-50 lg:opacity-80" />
             <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-forest)_0%,rgb(56_70_56/0.5)_35%,rgb(56_70_56/0.15)_70%)]" />
           </div>
         )}
         <div
-          className={`relative px-20 md:px-40 lg:px-0 ${
+          className={`hero-enter relative px-20 md:px-40 lg:px-0 ${
             image ? "pb-40 pt-4 lg:ml-55 lg:w-420 lg:px-0 lg:pb-40 lg:pt-86" : "pb-48 pt-108 lg:ml-55 lg:w-520 lg:pb-44 lg:pt-96"
           }`}
         >

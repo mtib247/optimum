@@ -22,7 +22,7 @@ export default function DoctorsPage() {
         <h2 id="team-title" className="sr-only">
           Our medical team
         </h2>
-        <Reveal className="grid gap-16 md:grid-cols-3 lg:gap-14">
+        <Reveal stagger className="grid gap-16 md:grid-cols-3 lg:gap-14">
           {doctors.team.map((d, i) => (
             <article key={i} className="overflow-hidden rounded-[14px] border border-bronze/[0.18] bg-cream-card shadow-[var(--shadow-card)]">
               {/* PLACEHOLDER portrait: replace with the doctor's real photo */}
@@ -54,7 +54,7 @@ export default function DoctorsPage() {
 
       <Section tone="cream" labelledBy="approach-title">
         <SectionHead eyebrow={doctors.approach.eyebrow} heading={doctors.approach.heading} id="approach-title" />
-        <Reveal className="mt-28 grid gap-14 md:grid-cols-3 lg:mt-24">
+        <Reveal stagger className="mt-28 grid gap-14 md:grid-cols-3 lg:mt-24">
           {doctors.approach.items.map((a, i) => (
             <div key={a.title} className="border-t border-bronze/40 pt-14 lg:pt-12">
               <span className="font-serif fs-26 font-semibold text-bronze-ink lg:fs-20">{String(i + 1).padStart(2, "0")}</span>

@@ -35,8 +35,8 @@ export default function ServicesPage() {
             <Reveal key={s.slug}>
               <article className="flex h-full flex-col overflow-hidden rounded-[14px] border border-bronze/[0.18] bg-cream-card shadow-[var(--shadow-card)]">
                 {s.image && (
-                  <div className="relative h-150 overflow-hidden lg:h-90">
-                    <Image src={s.image} alt={s.imageAlt ?? ""} fill quality={90} sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
+                  <div className="wipe relative h-150 overflow-hidden lg:h-90">
+                    <Image src={s.image} alt={s.imageAlt ?? ""} fill quality={75} sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
                   </div>
                 )}
                 <div className="frost relative -mt-12 flex flex-1 flex-col rounded-t-[12px] p-20 lg:rounded-t-[10px] lg:p-18">

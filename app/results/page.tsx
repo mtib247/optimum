@@ -21,7 +21,7 @@ export default function ResultsPage() {
       <Section labelledBy="gallery-title">
         <SectionHead heading={results.galleryTitle} text={results.galleryNote} id="gallery-title" />
         {/* PLACEHOLDER slots: replace with consented before/after patient photos. */}
-        <Reveal className="mt-28 grid gap-14 sm:grid-cols-2 lg:mt-24 lg:grid-cols-3">
+        <Reveal stagger className="mt-28 grid gap-14 sm:grid-cols-2 lg:mt-24 lg:grid-cols-3">
           {results.slots.map((s) => (
             <figure key={s} className="overflow-hidden rounded-[14px] border border-bronze/[0.18] bg-cream-card shadow-[var(--shadow-card)] lg:rounded-[10px]">
               <div className="grid aspect-[16/10] grid-cols-2">

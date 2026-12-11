@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ViewTransition } from "react";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
-  openGraph: { type: "website", siteName: site.name, title: site.title, description: site.description, locale: "en_GB", images: ["/images/hero-slide-1.png"] },
+  openGraph: { type: "website", siteName: site.name, title: site.title, description: site.description, locale: "en_GB", images: ["/images/hero-slide-1.jpg"] },
   alternates: { canonical: "/" },
 };
 
@@ -26,7 +27,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <Header items={nav.items} book={nav.book} />
-        <main id="main">{children}</main>
+        <ViewTransition default="page-swap">
+          <main id="main">{children}</main>
+        </ViewTransition>
         <Footer />
         <WhatsAppButton />
       </body>

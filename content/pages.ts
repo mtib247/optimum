@@ -6,8 +6,8 @@ export const about = {
   heading: ["Korean Standards.", "Care in Gulshan."],
   intro:
     "Optimum Derma Clinics brings the protocols and products of Seoul's leading skin clinics to Dhaka, with every treatment planned and supervised by a dermatologist.",
-  image: "/images/experience-interior.png",
-  imageAlt: "A calm consultation room in soft beige with flowers on the table",
+  image: "/images/experience-interior.jpg",
+  imageAlt: "A bright, minimal clinic lobby with a small indoor tree",
   story: {
     eyebrow: "Our Story",
     heading: "Why We Opened Optimum.",
@@ -31,10 +31,10 @@ export const about = {
     heading: "A Calm Space in Gulshan.",
     text: "Private treatment rooms, a quiet lounge and a team that takes time to explain. Come for your consultation and see it for yourself.",
     images: [
-      { src: "/images/gallery-clinic-1.png", alt: "Bright clinic reception with soft seating" },
-      { src: "/images/gallery-clinic-2.png", alt: "Reception desk in warm wood and marble" },
-      { src: "/images/gallery-clinic-3.png", alt: "Quiet waiting corner with armchairs" },
-      { src: "/images/gallery-clinic-4.png", alt: "Clean treatment room with a cabinet and mirror" },
+      { src: "/images/gallery-clinic-1.jpg", alt: "A bright, white reception with glass doors" },
+      { src: "/images/gallery-clinic-2.jpg", alt: "A reception desk with shelves of skin care" },
+      { src: "/images/gallery-clinic-3.jpg", alt: "A quiet hallway with shelves of skin care" },
+      { src: "/images/gallery-clinic-4.jpg", alt: "A calm treatment room with a marble wall" },
     ],
   },
 };

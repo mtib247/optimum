@@ -10,7 +10,7 @@ const jsonLd = {
   name: site.name,
   description: site.description,
   url: site.url,
-  image: `${site.url}/images/hero-slide-1.png`,
+  image: `${site.url}/images/hero-slide-1.jpg`,
   telephone: site.phone,
   email: site.email,
   medicalSpecialty: ["Dermatology", "PlasticSurgery"],
