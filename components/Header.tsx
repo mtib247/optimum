@@ -40,6 +40,7 @@ export default function Header({ items, book }: Props) {
   }, [mobile]);
 
   return (
+    <>
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
         solid
@@ -87,8 +88,6 @@ export default function Header({ items, book }: Props) {
         </div>
       </div>
 
-      <MobileMenu open={mobile} items={items} book={book} close={() => setMobile(false)} />
-
       <style>{`
         .nav-link { position: relative; display: inline-flex; align-items: center; gap: 3px; padding: 6px 0; }
         .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: var(--color-bronze);
@@ -97,6 +96,9 @@ export default function Header({ items, book }: Props) {
         .nav-link[aria-expanded="true"]::after, .nav-link[aria-current="page"]::after, .nav-link[data-active="true"]::after { transform: scaleX(1); }
       `}</style>
     </header>
+    {/* Outside the header: its backdrop-filter would trap this fixed panel inside the 64px bar. */}
+    <MobileMenu open={mobile} items={items} book={book} close={() => setMobile(false)} />
+    </>
   );
 }
 

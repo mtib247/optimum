@@ -101,6 +101,7 @@ const paths: Record<string, React.ReactNode> = {
   chevronLeft: <path d="m14.5 6-6 6 6 6" />,
   chevronRight: <path d="m9.5 6 6 6-6 6" />,
   chevronDown: <path d="m6.5 9.5 5.5 5.5 5.5-5.5" />,
+  arrowUp: <path d="M12 19V5m-6 6 6-6 6 6" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
   facebook: (

@@ -3,7 +3,8 @@ import { ViewTransition } from "react";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
-import Footer, { WhatsAppButton } from "@/components/Footer";
+import Footer from "@/components/Footer";
+import BackToTop from "@/components/BackToTop";
 import { nav, site } from "@/content/site";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -29,10 +30,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <Header items={nav.items} book={nav.book} />
         <ViewTransition default="page-swap">
-          <main id="main">{children}</main>
+          <main id="main" tabIndex={-1} className="outline-none">{children}</main>
         </ViewTransition>
         <Footer />
-        <WhatsAppButton />
+        <BackToTop />
         <SpeedInsights />
       </body>
     </html>

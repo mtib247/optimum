@@ -101,17 +101,3 @@ export default function Footer() {
   );
 }
 
-export function WhatsAppButton() {
-  return (
-    <a
-      href={site.whatsappHref}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat with us on WhatsApp (opens in a new tab)"
-      className="fixed bottom-16 right-16 z-40 grid size-56 place-items-center rounded-full bg-[#2f8a4e] text-white shadow-[0_8px_24px_rgb(33_32_29/0.25)] transition-transform duration-200 ease-[var(--ease-out)] hover:scale-105 active:scale-95 lg:bottom-10 lg:right-11 lg:size-37"
-    >
-      <span aria-hidden="true" className="absolute inset-0 rounded-full ring-2 ring-white/80 ring-inset" />
-      <Icon name="whatsapp" className="size-30 lg:size-21" />
-    </a>
-  );
-}
